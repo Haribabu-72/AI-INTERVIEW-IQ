@@ -116,6 +116,11 @@ function interviewSocket(socket) {
         // {technicalScore : 8, communicationScore : 2, strongAreas : ["react","react-router","react-practical"], weakAreas : ["DSA","JS fundamentals","Constructor function"], roadMap : "Should practice more on DSA part for week 1 ...."}
 
 
+        // Delete immediately — before any await — so a second "end-interview"
+        // event (e.g. fired twice back-to-back) finds nothing and exits above.
+        interviewSessions.delete(socket.id);
+
+
         // Before ending the interview get a feedback, get total score out of 10, get score for communication out of 5 and return an array for strong areas and weak areas also generate a week road map
         const lastConversation = {
             role: "system",
@@ -143,11 +148,57 @@ function interviewSocket(socket) {
 
         // socket.emit("speak-feedback", feedback);
 
-        interviewSessions.delete(socket.id);
+        // interviewSessions.delete(socket.id);
 
 
 
     })
+
+    // socket.on("end-interview", async () => {
+
+    //     try {
+
+    //         const session = interviewSessions.get(socket.id);
+
+    //         if (!session) {
+    //             return;
+    //         }
+
+    //         const lastConversation = {
+    //             role: "system",
+    //             content: endInterviewSystemPrompt()
+    //         };
+
+    //         session.conversation.push(lastConversation);
+
+    //         const feedback = await getFeedbackFromAI({
+    //             message: session.conversation
+    //         });
+
+    //         const savedInterview = await addInterview({
+    //             aiResponse: feedback,
+    //             userId: session.userId,
+    //             stack: session.stack,
+    //             difficultyLevel: session.difficultyLevel,
+    //             conversation: session.conversation,
+    //             startedAt: session.startedAt
+    //         });
+
+    //         socket.emit("interview-result", savedInterview);
+
+    //         interviewSessions.delete(socket.id);
+
+    //     } catch (err) {
+
+    //         console.error("End Interview Error:", err);
+
+    //         socket.emit("error", {
+    //             message: err.message
+    //         });
+
+    //     }
+
+    // });
 
     socket.on("disconnect", () => {
         interviewSessions.delete(socket.id);

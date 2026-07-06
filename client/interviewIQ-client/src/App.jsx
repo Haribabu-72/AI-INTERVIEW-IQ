@@ -14,6 +14,7 @@ import Profile from "./components/Profile";
 import NewInterview from "./pages/NewInterview";
 import InterviewHistory from "./pages/InterviewHistory";
 import Dashboard from "./pages/Dashboard";
+import InterviewCompleted from "./pages/InterviewCompleted";
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
               <Route path="/dashboard" element={<Dashboard/>}/>
               <Route path="/profile" element={<Profile />} />
               <Route path="/new-interview" element={<NewInterview />} />
+              <Route path="/interview/completed" element={<InterviewCompleted />} />
               <Route path="/history" element={<InterviewHistory />} />
               <Route path="*" element={<RouteFallback />} />
             </Route>
