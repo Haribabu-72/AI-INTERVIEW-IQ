@@ -4,6 +4,10 @@ export const navItems = [
         path: '/'
     },
     {
+        name: "Schedule Interview",
+        path: '/schedule-interview'
+    },
+    {
         name: "New Interview",
         path: '/new-interview'
     },

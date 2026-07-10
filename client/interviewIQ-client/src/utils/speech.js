@@ -45,7 +45,7 @@ function startListening(onTranscript) {
     recognition.lang = "en-US"
 
     recognition.onresult = (data) => {
-        console.log(data, "data from on result event")
+        // console.log(data, "data from on result event")
 
         let transcript = "";
 

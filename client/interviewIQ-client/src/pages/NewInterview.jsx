@@ -3,14 +3,13 @@ import { api } from '../apis/interceptors';
 import socket from '../interviewSocket';
 import { startListening, stopListening, stopSpeaking, textToSpeech } from '../utils/speech';
 // import { data } from 'react-router-dom';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import aiImage from '../assets/ai-dummy.jpeg'
 import { INTERVIEW_STAGES } from '../constants';
 import AiAvatar from '../components/AiAvatar';
 import { UserProvider } from '../components/ContextProvider';
 
 //for timer functionality
-const INTERVIEW_DURATION = 90; // static for now, in seconds (3 min)
 
 function formatTime(totalSeconds) {
   const minutes = Math.floor(totalSeconds / 60);
@@ -23,6 +22,19 @@ function NewInterview() {
   const aiContentContainer = useRef();
   //timer functionality
   const navigate = useNavigate();
+  const location = useLocation();
+  // 1. Get the values passed from the card
+  const { stack, difficultyLevel, duration, scheduledId } = location.state || {};
+
+  // 2. Compute duration in seconds — now safe, duration exists
+  const INTERVIEW_DURATION = duration ? duration * 60 : 0;
+
+  // 3. Redirect guard — put it right here, before other useEffects
+  useEffect(() => {
+    if (!stack || !difficultyLevel || !duration) {
+      navigate('/schedule-interview');
+    }
+  }, []);
   const timeUpRef = useRef(false); // tracks expiry immediately, no stale-state issues
   const interviewEndedRef = useRef(false); // ensures end-interview is only emitted once
 
@@ -75,8 +87,8 @@ function NewInterview() {
 
     if (!interviewStarted) {
       socket.emit("start-interview", {
-        stack: "MERN",
-        experience: "Fresher"
+        stack,
+        difficultyLevel
       });
       setInterviewStarted(true)
       setButtonText("Start Answering");
@@ -136,6 +148,10 @@ function NewInterview() {
     stopSpeaking(setIsAiSpeaking);
     stopListening();
     socket.emit("end-interview");
+    // mark the scheduled card as completed so it disappears from the list
+    if (scheduledId) {
+      api.patch(`/interview/scheduled/${scheduledId}`, { status: "completed" });
+    }
     navigate('/interview/completed', { state: { result: interviewResult, reason: 'manual' } });
   }
 
@@ -148,6 +164,10 @@ function NewInterview() {
     stopSpeaking(setIsAiSpeaking);  // cut off AI mid-sentence if it's talking
     stopListening();                // stop the mic if user was answering
     socket.emit("end-interview");
+    // mark the scheduled card as completed here too
+    if (scheduledId) {
+      api.patch(`/interview/scheduled/${scheduledId}`, { status: "completed" });
+    }
     navigate('/interview/completed', { state: { result: interviewResult, reason: 'timeout' } });
   }
 
@@ -221,6 +241,10 @@ function NewInterview() {
   // useEffect(() => {
   //   aiContentContainer.current.innerText = aiResponse;   
   // }, [])
+  // Guard: don't render the interview UI until we know it's valid
+  if (!stack || !difficultyLevel || !duration) {
+    return null;
+  }
   return (
     <div className="h-screen flex flex-col bg-gradient-to-b from-slate-100 to-slate-200 overflow-hidden">
 

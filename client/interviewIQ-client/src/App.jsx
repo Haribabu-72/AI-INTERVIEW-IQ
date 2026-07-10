@@ -15,6 +15,7 @@ import NewInterview from "./pages/NewInterview";
 import InterviewHistory from "./pages/InterviewHistory";
 import Dashboard from "./pages/Dashboard";
 import InterviewCompleted from "./pages/InterviewCompleted";
+import ScheduleInterview from "./pages/ScheduleInterview";
 
 function App() {
   return (
@@ -31,8 +32,9 @@ function App() {
 
             <Route element={<AuthProtectedRoute />}>
               <Route path="/" element={<Home />} />
-              <Route path="/dashboard" element={<Dashboard/>}/>
+              <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/profile" element={<Profile />} />
+              <Route path="/schedule-interview" element={<ScheduleInterview />} />
               <Route path="/new-interview" element={<NewInterview />} />
               <Route path="/interview/completed" element={<InterviewCompleted />} />
               <Route path="/history" element={<InterviewHistory />} />
