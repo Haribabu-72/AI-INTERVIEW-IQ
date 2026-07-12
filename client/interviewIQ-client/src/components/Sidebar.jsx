@@ -10,6 +10,7 @@ import {
   History,
   User,
   LogOut,
+  CalendarClock,
 } from "lucide-react";
 
 function Sidebar() {
@@ -27,6 +28,7 @@ function Sidebar() {
     Dashboard: LayoutDashboard,
     History: History,
     Profile: User,
+    "Schedule Interview": CalendarClock,
   };
 
   return (

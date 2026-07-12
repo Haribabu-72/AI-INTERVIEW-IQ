@@ -15,7 +15,7 @@ export default function TechnicalScoreChart({ Interview }) {
 
 
   return (
-    <div className="flex h-full w-full flex-col rounded-2xl border bg-white p-4 shadow-sm">
+    <div className="flex h-full w-full flex-col rounded-2xl bg-white p-4 shadow-sm">
       <div className="mb-3">
         <h3 className="text-base font-semibold text-slate-800">Technical Score Trend</h3>
         <p className="text-xs text-slate-500">Performance across recent interviews</p>

@@ -1,120 +1,92 @@
-// components/InterviewHistoryTable.tsx
-
-import InterviewHistory from "../pages/InterviewHistory";
-
-const rows = [
-  {
-    id: 1,
-    stack: "MERN",
-    difficulty: "Medium",
-    date: "04/06/2026",
-    technicalScore: 5,
-    communicationScore: 7,
-    duration: "32 min",
-    status: "Completed",
-  },
-  {
-    id: 2,
-    stack: "Python / Django",
-    difficulty: "Hard",
-    date: "08/06/2026",
-    technicalScore: 7,
-    communicationScore: 8,
-    duration: "45 min",
-    status: "Completed",
-  },
-  {
-    id: 3,
-    stack: "Java / Spring",
-    difficulty: "Hard",
-    date: "10/06/2026",
-    technicalScore: 8,
-    communicationScore: 6,
-    duration: "28 min",
-    status: "Completed",
-  },
-  {
-    id: 4,
-    stack: "React / Node",
-    difficulty: "Easy",
-    date: "12/06/2026",
-    technicalScore: 6,
-    communicationScore: 9,
-    duration: "38 min",
-    status: "Completed",
-  },
-  {
-    id: 5,
-    stack: "Go / Microservices",
-    difficulty: "Medium",
-    date: "14/06/2026",
-    technicalScore: 9,
-    communicationScore: 8,
-    duration: "50 min",
-    status: "Completed",
-  },
-];
+import { History } from "lucide-react";
 
 const scoreBadge = (score) =>
-  score >= 8 ? "bg-green-100 text-green-700"
-    : score >= 6 ? "bg-amber-100 text-amber-700"
-      : "bg-red-100 text-red-700";
+  score >= 8
+    ? "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200"
+    : score >= 6
+    ? "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200"
+    : "bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200";
 
 const commsBadge = (score) =>
-  score >= 4 ? "bg-green-100 text-green-700"
-    : score >= 3 ? "bg-amber-100 text-amber-700"
-      : "bg-red-100 text-red-700";
+  score >= 4
+    ? "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200"
+    : score >= 3
+    ? "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200"
+    : "bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200";
 
 const difficultyBadge = (difficulty) => {
   switch (difficulty) {
     case "Easy":
-      return "bg-emerald-100 text-emerald-700";
+      return "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200";
     case "Medium":
-      return "bg-amber-100 text-amber-700";
+      return "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200";
     case "Hard":
-      return "bg-rose-100 text-rose-700";
+      return "bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200";
+    default:
+      return "bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-200";
   }
 };
 
 export default function InterviewHistoryTable({ Interview }) {
-  return (
-    <>
-      {/* <InterviewHistory Interview={Interview}/> */}
-      <div className="flex h-full w-full flex-col rounded-2xl border bg-white p-4 shadow-sm">
-        <div className="mb-3">
-          <h3 className="text-base font-semibold text-slate-800">Interview History</h3>
-          <p className="text-xs text-slate-500">All your past interview sessions</p>
-        </div>
+  const hasData = Interview && Interview.length > 0;
 
-        <div className="min-h-0 flex-1 overflow-auto rounded-xl border">
+  return (
+    <div className="flex h-full w-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+      {/* Header */}
+      <div className="mb-4 flex items-center gap-3">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#2976DD]/10 text-[#2976DD]">
+          <History size={18} strokeWidth={2.2} />
+        </div>
+        <div>
+          <h3 className="text-base font-semibold text-slate-800">
+            Interview History
+          </h3>
+          <p className="text-xs text-slate-500">
+            All your past interview sessions
+          </p>
+        </div>
+      </div>
+
+      {!hasData ? (
+        <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/50 py-12 text-center">
+          <History size={28} className="mb-2 text-slate-300" strokeWidth={1.5} />
+          <p className="text-sm font-medium text-slate-500">
+            No interviews yet
+          </p>
+          <p className="text-xs text-slate-400">
+            Completed sessions will show up here
+          </p>
+        </div>
+      ) : (
+        <div className="min-h-0 flex-1 overflow-auto rounded-xl border border-slate-200">
           <table className="w-full text-sm">
-            <thead className="sticky top-0 bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+            <thead className="sticky top-0 z-10 bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-4 py-3">Sq.no</th>
                 <th className="px-4 py-3">Stack</th>
-                <th className="px-4 py-3">Difficulty level</th>
+                <th className="px-4 py-3">Difficulty</th>
                 <th className="px-4 py-3">Date</th>
-                <th className="px-4 py-3">Technical Score</th>
-                <th className="px-4 py-3">Communication Score</th>
+                <th className="px-4 py-3">Technical</th>
+                <th className="px-4 py-3">Communication</th>
                 <th className="px-4 py-3">Duration</th>
-                <th className="px-4 py-3">Action</th>
+                <th className="px-4 py-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody>
-              {Interview?.map((r, i) => {
+            <tbody className="divide-y divide-slate-100">
+              {Interview.map((r, i) => {
                 const duration =
                   r.startedAt && r.endedAt
                     ? `${Math.round(
-                      (new Date(r.endedAt) - new Date(r.startedAt)) / 60000
-                    )} min`
+                        (new Date(r.endedAt) - new Date(r.startedAt)) / 60000
+                      )} min`
                     : "-";
 
                 return (
                   <tr
                     key={r._id}
-                    className={i % 2 ? "bg-white" : "bg-slate-50/40"}
+                    className="group transition-colors hover:bg-blue-50/40"
                   >
-                    <td className="px-4 py-3 text-slate-500">{i + 1}</td>
+                    <td className="px-4 py-3 text-slate-400">{i + 1}</td>
 
                     <td className="px-4 py-3 font-medium text-slate-800">
                       {r.stack}
@@ -143,23 +115,27 @@ export default function InterviewHistoryTable({ Interview }) {
                         {r.technicalScore}/10
                       </span>
                     </td>
-                    
+
                     <td className="px-4 py-3">
-                      <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${commsBadge(r.communicationScore)}`}>
+                      <span
+                        className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${commsBadge(
+                          r.communicationScore
+                        )}`}
+                      >
                         {r.communicationScore}/5
                       </span>
                     </td>
 
                     <td className="px-4 py-3 text-slate-600">{duration}</td>
 
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 text-right">
                       <button
-                        className="inline-flex h-8 items-center gap-1 rounded-md px-3 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                        className="inline-flex h-8 items-center gap-1 rounded-lg px-3 text-xs font-medium text-[#2976DD] opacity-70 transition-all hover:bg-blue-50 hover:opacity-100 group-hover:opacity-100"
                         onClick={() => console.log(r)}
                       >
                         View
                         <svg
-                          className="h-3.5 w-3.5"
+                          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
@@ -178,7 +154,7 @@ export default function InterviewHistoryTable({ Interview }) {
             </tbody>
           </table>
         </div>
-      </div>
-    </>
+      )}
+    </div>
   );
 }

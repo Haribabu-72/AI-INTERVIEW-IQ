@@ -2,9 +2,9 @@ import React, { useContext, useState } from 'react'
 import { UserProvider } from './ContextProvider'
 import { api } from '../apis/interceptors';
 
-function UpdateProfileForm() {
+function UpdateProfileForm({ setIsEditing }) {
 
-    const { userDetails } = useContext(UserProvider);
+    const { userDetails, setUserDetails } = useContext(UserProvider);
 
     const [user, setUser] = useState(userDetails);
 
@@ -27,11 +27,21 @@ function UpdateProfileForm() {
         }
 
         try {
-            const update = await api.patch("/user/updateProfile", updatedRecords)
+            const { data } = await api.patch("/user/updateProfile", updatedRecords)
+
+            // Sync context so UI updates immediately (Sidebar, Navbar, etc.)
+            setUserDetails(data.updatedUser)
+
+            // Sync localStorage so a page refresh doesn't revert to old data
+            localStorage.setItem('user', JSON.stringify(data.updatedUser))
+
+            // Close the popup after a successful save
+            if (setIsEditing) setIsEditing(false)
         } catch (err) {
             console.log(err.message)
         }
     }
+
     return (
         <>
             <div>
@@ -119,30 +129,6 @@ function UpdateProfileForm() {
 
                 </form>
             </div>
-            {/* <div>
-                <form onSubmit={updateProfile} className='flex flex-col gap-2'>
-                    <div>
-                        <label htmlFor='name'>Name</label>
-                        <input className='border-1' type='text' name='name' id='name' value={user.name} onChange={(e) => updateForm(e.target.value, 'name')} />
-                    </div>
-                    <div>
-                        <label htmlFor='email'>Email</label>
-                        <input className='border-1' type='email' name='email' id='email' value={user.email} onChange={(e) => updateForm(e.target.value, 'email')} />
-                    </div>
-                    <div>
-                        <label htmlFor='dob'>Dob</label>
-                        <input className='border-1' type='date' name='dob' id='dob' value={user.dob} onChange={(e) => updateForm(e.target.value, 'dob')} />
-                    </div>
-                    <div>
-                        <label htmlFor='phone'>Phone</label>
-                        <input className='border-1' type='text' name='phone' id='phone' value={user.phone} onChange={(e) => updateForm(e.target.value, 'phone')} />
-                    </div>
-                    <div>
-                        <input type="Submit" />
-                    </div>
-                </form>
-            </div> */}
-
         </>
     )
 }

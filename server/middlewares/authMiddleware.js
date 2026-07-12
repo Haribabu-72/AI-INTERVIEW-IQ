@@ -25,7 +25,7 @@ export function authMiddleware(req, res, next) {
         }
 
         req.user = userPayload;
-        console.log("Decoded token payload:", userPayload);
+        // console.log("Decoded token payload:", userPayload);
         next();
 
     } catch (err) {

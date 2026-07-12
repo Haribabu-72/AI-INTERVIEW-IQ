@@ -22,8 +22,9 @@ function PopUp({ setIsEditing, RenderComponent }) {
                     </div>
 
                     {/* Body */}
+                    {/* Body */}
                     <div className="p-6">
-                        <RenderComponent />
+                        <RenderComponent setIsEditing={setIsEditing} />
                     </div>
 
                 </div>

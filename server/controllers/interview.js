@@ -11,7 +11,7 @@ export async function scheduleInterview(req, res) {
         });
         res.status(201).json({ message: "ok", data: card });
     } catch (err) {
-        console.log(err); // 👈 also add this — see note below
+        console.log(err);
         res.status(500).json({ message: "Internal server error" });
     }
 }
@@ -19,7 +19,7 @@ export async function scheduleInterview(req, res) {
 export async function getScheduledInterviews(req, res) {
     try {
         const cards = await ScheduledInterview.find({
-            userId: req.user.id, // ✅ was req.userId
+            userId: req.user.id, 
             status: "scheduled",
         }).sort({ createdAt: -1 });
         res.status(200).json({ message: "ok", data: cards });
